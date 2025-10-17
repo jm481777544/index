@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人作品集</title>
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.5;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            padding: 0;
+            position: sticky;
+            top: 0;
+            background-color: #ffffff;
+            z-index: 100;
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 3000px;
+            margin: 0 auto;
+            padding-top: 4rem; 
+            padding-bottom: 2rem;
+        }
+
+        .back-to-portfolio {
+            color: #000000;
+            text-decoration: none;
+            font-size: 2rem;
+            padding: 0.5rem 0;
+            font-weight: 500; 
+            display: none;
+}
+
+body.show-back-button .back-to-portfolio {
+            display: block;
+}
+
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            flex-wrap: nowrap; 
+            min-height: 3rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 10rem; 
+            padding: 0;
+            margin: 0;
+            width: auto; 
+            flex-shrink: 0; 
+        }
+        .back-button {
+            display: none !important; 
+}
+        .nav-links li:first-child {
+            margin-left: 0; 
+}
+        
+        
+        .nav-links a {
+            color: #000000;
+            text-decoration: none;
+            font-size: 2rem;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: font-weight 0.2s ease;
+        }
+        
+        .nav-links a.active {
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            font-weight: 500;
+}
+        
+        
+        /* 页面内容样式 */
+        .page {
+            display: none;
+            min-height: calc(100vh - 80px);
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* 作品集页面样式 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .portfolio-item {
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 30px;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+             border-radius: 30px;
+        }
+        
+        /* 作品详情页样式 */
+        .work-detail {
+            display: none;
+        }
+        
+        .work-detail.active {
+            display: block;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            color: #000000;
+            padding: 0.5rem 0;
+            text-decoration: none;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .work-images {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .work-image {
+            width: 100%;
+        }
+        
+        .work-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* 简历页面样式 */
+      .resume-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.resume-card {
+    background: #ffffff;
+    padding: 4rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+    border: 1px solid #f0f0f0;
+}
+
+.resume-section {
+    margin-bottom: 4rem;
+    position: relative;
+}
+
+.resume-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #000000;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+    position: relative;
+    letter-spacing: -0.5px;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #000000, #666666);
+    border-radius: 2px;
+}
+
+/* 基本信息网格布局 */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.2rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f8f8f8;
+    transition: all 0.3s ease;
+}
+
+.info-item:hover {
+    background: #fafafa;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    border-bottom: 1px solid transparent;
+}
+
+.info-label {
+    font-weight: 500;
+    color: #666;
+    min-width: 100px;
+    margin-right: 1.5rem;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    color: #000000;
+    font-weight: 400;
+    font-size: 1.05rem;
+    flex: 1;
+}
+
+/* 关于我样式 */
+.about-content {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    padding: 3rem;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+}
+
+.about-intro {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 2.5rem;
+    text-align: justify;
+    font-weight: 400;
+}
+
+.skill-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.skill-category h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #000000;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.skill-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.skill-item {
+    background: #ffffff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px;
+    border: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+    color: #555;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.skill-item:hover {
+    background: #000000;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.about-summary {
+    padding-top: 1.5rem;
+    border-top: 1px solid #f0f0f0;
+}
+
+.about-summary p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #666;
+    font-style: italic;
+    margin: 0;
+    text-align: center;
+}
+
+/* 工作经历样式 */
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.experience-item {
+    padding: 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.experience-item:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #000000, #666666);
+}
+
+.experience-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    border-color: #e0e0e0;
+}
+
+.company-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.company-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.company-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #000000;
+    margin: 0;
+    position: relative;
+}
+
+.company-name:after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #000000;
+    transition: width 0.3s ease;
+}
+
+.experience-item:hover .company-name:after {
+    width: 100%;
+}
+
+.job-title {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 500;
+    background: #f0f0f0;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.experience-item:hover .job-title {
+    background: #000000;
+    color: #ffffff;
+}
+
+.job-period {
+    font-size: 0.95rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #666666, #000000);
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    white-space: nowrap;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.job-responsibilities {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.job-responsibilities li {
+    position: relative;
+    padding: 0.5rem 0;
+    padding-left: 1.8rem;
+    color: #555;
+    line-height: 1.7;
+    transition: color 0.3s ease;
+}
+
+.job-responsibilities li:before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #000000;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+.job-responsibilities li:hover:before {
+    transform: translateX(3px);
+}
+
+.job-responsibilities li:hover {
+    color: #000000;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .resume-card {
+        padding: 2.5rem 2rem;
+        margin: 0 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .info-item {
+        padding: 0.8rem 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+    
+    .info-item:hover {
+        padding: 0.8rem 1rem;
+    }
+    
+    .info-label {
+        min-width: auto;
+        margin-right: 0;
+        font-size: 0.9rem;
+    }
+    
+    .info-value {
+        font-size: 1rem;
+    }
+    
+     .about-content {
+        padding: 2rem 1.5rem;
+    }
+    
+    .skill-highlights {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .about-intro {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .skill-category h3 {
+        font-size: 1.1rem;
+    }
+    
+    .skill-item {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .skill-items {
+        gap: 0.6rem;
+    }
+    
+    .skill-item {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    
+    .about-content:before {
+        left: 1rem;
+        font-size: 3rem;
+    }
+    
+    .company-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+    
+    .company-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .company-name {
+        font-size: 1.2rem;
+    }
+    
+    .job-title {
+        font-size: 1rem;
+        padding: 0.3rem 0.8rem;
+    }
+    
+    .experience-item {
+        padding: 1.5rem;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    .resume-card {
+        box-shadow: none;
+        border: 1px solid #000000;
+        padding: 3rem;
+    }
+    
+    .experience-item:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .resume-card {
+        padding: 2rem 1.5rem;
+        margin: 0 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .company-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .company-name {
+        font-size: 1.2rem;
+    }
+    
+    .info-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+    }
+    
+    .info-label {
+        min-width: auto;
+        margin-right: 0;
+    }
+}
+
+        /* 底部样式 */
+footer {
+    background-color: #ffffff;
+    color: #000000;
+    text-align: left;
+    padding: 2rem 0;
+}
+
+footer p {
+    font-size: 2rem; 
+    margin: 0;
+    font-weight: 500; 
+}
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .resume-content {
+                flex-direction: column;
+            }
+            
+            .resume-image {
+                order: -1;
+            }
+            
+            .nav-links li {
+                margin: 0 1rem;
+            }
+             footer p {
+        font-size: 1.5rem; /* 移动端相应调整 */
+    }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-page="portfolio">作品集</a></li>
+                    <li><a href="#" class="nav-link" data-page="resume">简历</a></li>
+                </ul>
+                <a href="#" class="back-to-portfolio">← 返回作品集</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 作品集页面 -->
+    <section id="portfolio" class="page active">
+        <div class="container">
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-work="work1">
+                    <img src="jpg/cy-fm.jpg" alt="chenyang">
+                </div>
+                <div class="portfolio-item" data-work="work2">
+                    <img src="jpg/ds-fm.jpg" alt="disha">
+                </div>
+                <div class="portfolio-item" data-work="work3">
+                    <img src="jpg/hj-fm.jpg" alt="hongji">
+                </div>
+                <div class="portfolio-item" data-work="work4">
+                    <img src="jpg/sp-fm.jpg" alt="siluopu">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品详情页 -->
+    <div id="work1" class="work-detail">
+        <div class="container">
+            <a href="#" class="back-button">← 返回作品集</a>
+            <div class="work-images">
+                <div class="work-image">
+                    <img src="cy/cy-0.jpg" alt="cy0">
+                </div>
+                <div class="work-image">
+                    <img src="cy/cy-1.jpg" alt="cy1">
+                </div>
+                <div class="work-image">
+                    <img src="cy/cy-2.jpg" alt="cy2">
+                </div>
+                <div class="work-image">
+                    <img src="cy/cy-3.jpg" alt="cy3">
+                </div>
+                <div class="work-image">
+                    <img src="cy/cy-4.jpg" alt="cy4">
+                </div>
+                <div class="work-image">
+                    <img src="cy/cy-5.jpg" alt="cy5">
+                </div>
+                <div class="work-image">
+                    <img src="cy/cy-6.jpg" alt="cy6">
+                </div>
+                <div class="work-image">
+                    <img src="cy/cy-7.jpg" alt="cy7">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="work2" class="work-detail">
+        <div class="container">
+            <a href="#" class="back-button">← 返回作品集</a>
+            <div class="work-images">
+                <div class="work-image">
+                    <img src="ds/ds-0.jpg" alt="ds0">
+                </div>
+                <div class="work-image">
+                    <img src="ds/ds-1.jpg" alt="ds1">
+                </div>
+                <div class="work-image">
+                    <img src="ds/ds-2.jpg" alt="ds2">
+                </div>
+                <div class="work-image">
+                    <img src="ds/ds-3.jpg" alt="ds3">
+                </div>
+                <div class="work-image">
+                    <img src="ds/ds-4.jpg" alt="ds4">
+                </div>
+                <div class="work-image">
+                    <img src="ds/ds-5.jpg" alt="ds5">
+                </div>
+                <div class="work-image">
+                    <img src="ds/ds-6.jpg" alt="ds6">
+                </div>
+                <div class="work-image">
+                    <img src="ds/ds-7.jpg" alt="ds7">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="work3" class="work-detail">
+        <div class="container">
+            <a href="#" class="back-button">← 返回作品集</a>
+            <div class="work-images">
+                <div class="work-image">
+                    <img src="hj/hj-0.jpg" alt="hj0">
+                </div>
+                <div class="work-image">
+                    <img src="hj/hj-1.jpg" alt="hj1">
+                </div>
+                <div class="work-image">
+                    <img src="hj/hj-2.jpg" alt="hj2">
+                </div>
+                <div class="work-image">
+                    <img src="hj/hj-3.jpg" alt="hj3">
+                </div>
+                <div class="work-image">
+                    <img src="hj/hj-4.jpg" alt="hj4">
+                </div>
+                <div class="work-image">
+                    <img src="hj/hj-5.jpg" alt="hj5">
+                </div>
+                <div class="work-image">
+                    <img src="hj/hj-6.jpg" alt="hj6">
+                </div>
+                <div class="work-image">
+                    <img src="hj/hj-7.jpg" alt="hj7">
+                </div>
+                <div class="work-image">
+                    <img src="hj/hj-8.jpg" alt="hj8">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="work4" class="work-detail">
+        <div class="container">
+            <a href="#" class="back-button">← 返回作品集</a>
+            <div class="work-images">
+                <div class="work-image">
+                    <img src="SP/sp-0.jpg" alt="sp0">
+                </div>
+                <div class="work-image">
+                    <img src="SP/sp-1.jpg" alt="sp1">
+                </div>
+                <div class="work-image">
+                    <img src="SP/sp-2.jpg" alt="sp2">
+                </div>
+                <div class="work-image">
+                    <img src="SP/sp-3.jpg" alt="sp3">
+                </div>
+                <div class="work-image">
+                    <img src="SP/sp-4.jpg" alt="sp4">
+                </div>
+                <div class="work-image">
+                    <img src="SP/sp-5.jpg" alt="sp5">
+                </div>
+                <div class="work-image">
+                    <img src="SP/sp-6.jpg" alt="sp6">
+                </div>
+                <div class="work-image">
+                    <img src="SP/sp-7.jpg" alt="sp7">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+   <!-- 简历页面 -->
+<section id="resume" class="page">
+    <div class="container">
+        <div class="resume-content">
+            <div class="resume-card">
+                <!-- 基本信息 -->
+                <div class="resume-section">
+                    <h2 class="section-title">基本信息 / Basic Info</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">姓名</span>
+                            <span class="info-value">徐博</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">性别</span>
+                            <span class="info-value">男</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">出生年月</span>
+                            <span class="info-value">96.10</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">所在地</span>
+                            <span class="info-value">深圳市 宝安区</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">学历</span>
+                            <span class="info-value">武汉科技大学 / 本科(非全日制)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">电话</span>
+                            <span class="info-value">18186473753 (微信同)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">邮箱</span>
+                            <span class="info-value">jm481777544@163.com</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 关于我 -->
+                <div class="resume-section">
+    <h2 class="section-title">关于我 / About Me</h2>
+    <div class="about-content">
+        <div class="about-main">
+            <p class="about-intro">作为一名资深网站UI设计师，我拥有七年以上的行业经验，专注于从设计规范到产品落地的完整流程，熟悉网站、APP及微信小程序等平台的UI/UX设计原则与实现细节。</p>
+            
+            <div class="skill-highlights">
+                <div class="skill-category">
+                    <h3>🛠️ 专业技能</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">PS/AI/AE/PR精通</span>
+                        <span class="skill-item">HTML/CSS基础</span>
+                        <span class="skill-item">网页界面设计</span>
+                        <span class="skill-item">海报设计</span>
+                        <span class="skill-item">视频剪辑</span>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>🎯 核心优势</h3>
+                    <div class="skill-items">
+                        <span class="skill-item">深入理解客户需求</span>
+                        <span class="skill-item">SEO优化策略</span>
+                        <span class="skill-item">推广逻辑融入</span>
+                        <span class="skill-item">市场竞争力提升</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="about-summary">
+                <p>注重团队协作，具备高度的责任心与积极的学习心态，致力于在每一个项目中交付专业、可靠的设计解决方案。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+                <!-- 工作经历 -->
+                <div class="resume-section">
+                    <h2 class="section-title">工作经历 / Work Experience</h2>
+                    <div class="experience-list">
+                        <div class="experience-item">
+                            <div class="company-header">
+                                <h3 class="company-name">深圳贸启航信息技术有限公司</h3>
+                                <span class="job-period">2023.12 - 2025.08</span>
+                            </div>
+                            <div class="job-title">网页设计师</div>
+                            <ul class="job-responsibilities">
+                                <li>负责网站全流程视觉设计，独立完成从需求沟通、草图构思、首页与内页设计至最终程序对接落地的全过程。</li>
+                                <li>深入分析客户行业属性与业务需求，提供符合行业特征且具备营销转化能力的设计方案。</li>
+                                <li>协同完成视频剪辑、海报、画册及企业活动物料等综合视觉任务，支持公司品牌宣传与市场推广需求。</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <div class="company-header">
+                                <h3 class="company-name">中企动力科技股份有限公司</h3>
+                                <span class="job-period">2021.06 - 2023.10</span>
+                            </div>
+                            <div class="job-title">网页设计师</div>
+                            <ul class="job-responsibilities">
+                                <li>主导企业官网及平台类项目的UI设计工作，承接销售转交客户需求，通过电话沟通明确设计方向并完成草图及高保真视觉方案。</li>
+                                <li>高效推进设计与程序开发环节的协作，确保设计还原度与项目按时上线，并负责后续迭代优化。</li>
+                                <li>参与部分项目的售前支持，协助销售进行客户需求对接与方案沟通，提供专业设计建议以促成签单。</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <div class="company-header">
+                                <h3 class="company-name">深圳市企搜网络科技有限公司</h3>
+                                <span class="job-period">2019.04 - 2021.05</span>
+                            </div>
+                            <div class="job-title">UI设计师</div>
+                            <ul class="job-responsibilities">
+                                <li>专注网站与微信小程序UI/UX设计，独立完成从用户调研、需求分析到界面视觉设计与上线交付的全链路工作。</li>
+                                <li>负责小程序及公众号平台的搭建与管理，涵盖注册、配置、界面设计与发布全流程。</li>
+                                <li>参与项目上线后的运营推广视觉维护，持续提升产品的用户体验与市场适应性。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+     <!-- 底部信息 -->
+    <footer>
+        <div class="container">
+            <p>©徐博网页作品集-JM</p>
+        </div>
+    </footer>
+
+    <script>
+
+       // 导航功能
+document.addEventListener('DOMContentLoaded', function() {
+    const navLinks = document.querySelectorAll('.nav-link');
+    const pages = document.querySelectorAll('.page');
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+    const workDetails = document.querySelectorAll('.work-detail');
+    const backButton = document.querySelector('.back-to-portfolio');
+    
+    // 导航切换
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // 更新活动导航链接
+            navLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+            
+            // 显示对应页面
+            const targetPage = this.getAttribute('data-page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                if (page.id === targetPage) {
+                    page.classList.add('active');
+                }
+            });
+            
+            // 隐藏所有作品详情页
+            workDetails.forEach(detail => {
+                detail.classList.remove('active');
+            });
+            
+            // 切换页面时隐藏返回按钮
+            document.body.classList.remove('show-back-button');
+        });
+    });
+    
+    // 作品集项目点击
+    portfolioItems.forEach(item => {
+        item.addEventListener('click', function() {
+            const workId = this.getAttribute('data-work');
+            
+            // 隐藏作品集页面
+            document.getElementById('portfolio').classList.remove('active');
+            
+            // 显示对应作品详情
+            workDetails.forEach(detail => {
+                detail.classList.remove('active');
+                if (detail.id === workId) {
+                    detail.classList.add('active');
+                }
+            });
+            
+            // 显示返回按钮
+            document.body.classList.add('show-back-button');
+
+              // 重置滚动位置到顶部
+            window.scrollTo(0, 0);
+        });
+    });
+    
+    // 返回按钮
+    backButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // 隐藏所有作品详情
+        workDetails.forEach(detail => {
+            detail.classList.remove('active');
+        });
+        
+        // 显示作品集页面
+        document.getElementById('portfolio').classList.add('active');
+        
+        // 隐藏返回按钮
+        document.body.classList.remove('show-back-button');
+
+        // 重置滚动位置到顶部
+        window.scrollTo(0, 0);
+    });
+});
+    </script>
+</body>
+</html>
